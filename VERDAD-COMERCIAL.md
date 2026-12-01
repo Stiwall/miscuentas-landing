@@ -4,8 +4,8 @@ Fuente única de lo que cada plan cobra y permite. **Si esto y la web no coincid
 esto** — y si esto y el código no coinciden, manda el código y hay que corregir este
 archivo.
 
-- **Verificado:** 16 de agosto de 2026
-- **Contra:** `Stiwall/Miscuentas-Contable-App`, rama `develop`, commit `f716ac2` (14-ago-2026)
+- **Verificado:** 1 de diciembre de 2026 (re-verificación parcial: precios, anual y conciliación)
+- **Contra:** `Stiwall/Miscuentas-Contable-App`, rama `develop`, HEAD `4982762` (consultado el 1-dic-2026). La verificación original fue el 16-ago-2026 contra el commit `f716ac2`.
 - **Ficheros leídos:** `lib/plans.js`, `lib/planPermissions.js`, `routes/reports.js`, `routes/polarCheckout.js`
 - **Responsable de mantenerlo al día:** Starlin
 
@@ -22,6 +22,8 @@ la parte de precios y moneda.
 | Free | 0 | USD |
 | Básico | 19 / mes | USD |
 | Pro | 49 / mes | USD |
+| Básico Anual | 190 / año | USD |
+| Pro Anual | 490 / año | USD |
 
 **Solo se cobra en dólares.** `lib/plans.js` conserva un campo `price` con 990 y 2490 en
 pesos, pero **ningún camino de cobro lo usa**: el único checkout self-service es
@@ -32,7 +34,10 @@ solo alimenta el cálculo de MRR en `routes/cron.js:324` y una suma del panel ad
 > en dólares, el MRR reportado está mal. Está el camino de código, falta la reproducción.
 
 **Descuento por volumen** (`usdPriceFor`): se factura 1, 3 o 12 meses. A 12 meses se cobran
-**10** (dos gratis). A 1 y 3 meses no hay descuento.
+**10** (dos gratis): Básico Anual US$190, Pro Anual US$490. A 1 y 3 meses no hay descuento.
+
+**Contratación:** registro en la app → `/upgrade` → Polar (checkout self-service con tarjeta).
+No se contrata por WhatsApp. El +1 (829) 443-2019 es contacto/soporte, no vía de contratación.
 
 ---
 
@@ -89,8 +94,7 @@ funcionan **en todos los planes, Free incluido**.
 
 ## Trial
 
-- **14 días** al registrarse, con todo salvo el panel multiempresa (1 empresa, 3 usuarios,
-  sin límites de volumen).
+- **14 días** al registrarse, con las funciones de una empresa: todo salvo el panel multiempresa (1 empresa, 3 usuarios, sin límites de volumen).
 - Al acabar **no se corta el acceso: se cae a Free** con sus límites.
 - Si alguien paga durante el trial, manda el plan pagado desde ese momento.
 - Red de seguridad en el código: si `trial_ends_at` quedó vacío, se calcula desde
@@ -114,3 +118,11 @@ funcionan **en todos los planes, Free incluido**.
 
 `scripts/verificar-precios.py` prohíbe ya las cadenas "Todos los reportes DGII" y
 "Reconciliación bancaria" para que no vuelvan a colarse.
+
+5. **"Conciliación bancaria" reapareció como función de Pro** (commit `6efd736`, 29-nov-2026)
+   en `index.html` y `precios.html`, pese a estar prohibida desde el 16-ago-2026. Se quitó de
+   nuevo el 1-dic-2026. El script prohibía "Reconciliación bancaria" (con "Re", como se
+   escribía en agosto) pero la web dice "Conciliación bancaria": por eso no saltó. Desde el
+   1-dic-2026 el script prohíbe **las dos** grafías. También prohíbe afirmar una fecha e-CF
+   distinta de "primer trimestre de 2027, sin fecha definida" y valida los precios anuales
+   (US$190/US$490) y `llms.txt` (sin `RD$` ni `/bin/bash`).

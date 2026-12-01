@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MisCuentas para contadores | Todos tus clientes desde una sola cuenta</title>
+<title>MisCuentas para contadores | Una sola cuenta</title>
 <meta name="description" content="Panel multiempresa para contadores dominicanos: hasta 5 empresas en el plan Pro, roles por persona, cierres, Estado de Resultados y reportes DGII 606/607/608.">
 <meta name="robots" content="index, follow">
 <meta name="keywords" content="software contable para contadores República Dominicana, panel multiempresa contador, llevar varias empresas contabilidad RD, software contador DGII 606 607">
@@ -16,10 +16,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Todos tus clientes contables desde una sola cuenta">
+<meta name="twitter:description" content="Panel multiempresa para contadores dominicanos. Hasta 5 empresas en el plan Pro, con cierres y reportes DGII.">
 <meta name="twitter:image" content="https://miscuentasrd.com/screenshots/og-accountants.png">
 
 <link rel="canonical" href="https://miscuentasrd.com/contadores">
 <link rel="icon" href="favicon.ico">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
@@ -194,12 +197,32 @@
     gtag('event', 'cta_register_click', {source_page: 'contadores', cta_location: loc, plan_intent: 'unknown'});
   });
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://miscuentasrd.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "MisCuentas para contadores",
+      "item": "https://miscuentasrd.com/contadores"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <nav>
-  <a href="index.html" class="logo"><img src="logo.png" alt="MisCuentas Contable"><span>MisCuentas</span></a>
+  <a href="/" class="logo"><img src="logo.png" alt="MisCuentas Contable"><span>MisCuentas</span></a>
   <div style="display:flex;gap:10px;align-items:center">
-    <a href="index.html#precios" class="btn btn-ghost">Ver planes</a>
+    <a href="/#precios" class="btn btn-ghost">Ver planes</a>
     <a href="https://app.miscuentasrd.com/?registro=1" class="btn btn-cta">Probar gratis</a>
   </div>
 </nav>
@@ -352,15 +375,15 @@
        encaja, no has perdido más que dos días.</p>
     <div class="ctas">
       <a href="https://app.miscuentasrd.com/?registro=1" class="btn btn-cta btn-lg">Crear mi cuenta</a>
-      <a href="index.html" class="btn btn-ghost btn-lg">Volver al inicio</a>
+      <a href="/" class="btn btn-ghost btn-lg">Volver al inicio</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p>© 2026 MisCuentas Contable · <a href="index.html">Inicio</a> · <a href="index.html#precios">Planes</a>
-       · <a href="seguridad.html">Seguridad</a> · <a href="migracion.html">Migración</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></p>
+    <p>© 2026 MisCuentas Contable · <a href="/">Inicio</a> · <a href="/#precios">Planes</a>
+       · <a href="seguridad">Seguridad</a> · <a href="migracion">Migración</a> · <a href="privacidad">Privacidad</a> · <a href="terminos">Términos</a></p>
   </div>
 </footer>
 </body>

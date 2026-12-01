@@ -17,10 +17,12 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # El precio publico. Si cambia, se cambia AQUI y el script dira que paginas quedaron atras.
 PRECIOS = {"Básico": "US$19", "Pro": "US$49"}
+# Anual: 12 meses se cobran 10 (usdPriceFor en lib/plans.js de la app).
+PRECIOS_ANUALES = {"Básico": "US$190", "Pro": "US$490"}
 
 # Lo mismo pero como lo escribe el JSON-LD: sin simbolo, y el 0 del plan Free.
 MONEDA = "USD"
-PRECIOS_SCHEMA = {"0"} | {v.removeprefix("US$") for v in PRECIOS.values()}
+PRECIOS_SCHEMA = {"0"} | {v.removeprefix("US$") for v in PRECIOS.values()} | {"190", "490"}  # 190/490 solo como precio ANUAL
 
 
 def ofertas_de(nodo):
@@ -45,13 +47,22 @@ PROHIBIDO = [
     ("add-on RD$300", "el 606/607 no esta cerrado por plan: /api/dgii/* no lo cobra"),
     ("Usuarios ilimitados", "Pro tiene max_users: 3 en planPermissions.js"),
     ("Todos los reportes DGII", "606/607/608 no estan cerrados por plan: son iguales en Free, Basico y Pro"),
-    ("Reconciliación bancaria", "/api/conciliacion* solo lleva authMiddleware: la tienen todos los planes"),
+    # NOTA 1-dic-2026: "Conciliación/Reconciliación bancaria" NO esta aqui: la tabla
+    # comparativa de precios.html la muestra con ✓ en los 3 planes (verdad: la tienen
+    # todos, /api/conciliacion* solo lleva authMiddleware). Solo se prohibe como
+    # funcion de un plan concreto, y eso se vigila en PROHIBIDO_LI (abajo).
 ]
 
 # Lo mismo, pero cuando la frase se puede escribir de diez maneras. La lista de arriba
 # tenia "cobra en pesos dominicanos" exacto y el articulo de la comparativa decia "cobre
 # en pesos": se colo por una conjugacion y estuvo meses atacando a Alegra por cobrar en
 # dolares, que es justo lo que hacemos nosotros.
+# Solo como <li> de plan: en la tabla comparativa es verdad (✓ en los 3 planes).
+PROHIBIDO_LI = [
+    ("Reconciliación bancaria", "/api/conciliacion* solo lleva authMiddleware: la tienen todos los planes"),
+    ("Conciliación bancaria", "NO es de Pro: /api/conciliacion* solo lleva authMiddleware, la tienen todos los planes (reaparecio en 6efd736 y se quito el 1-dic-2026)"),
+]
+
 PROHIBIDO_REGEX = [
     (r"cobr\w*\s+(?:\w+\s+){0,3}?en\s+pesos", "argumento de moneda: solo se cobra en USD"),
     (r"precios?\s+(?:reales?|fijos?)\s+en\s+pesos", "argumento de moneda: solo se cobra en USD"),
@@ -159,6 +170,12 @@ for ruta in htmls():
         if texto in t:
             fallos.append(f"{rel}: aparece {texto!r} — {motivo}")
 
+    # Conciliacion bancaria: prohibida solo como item de lista de un plan (<li>).
+    # En la tabla comparativa aparece con ✓ en Free/Basico/Pro y eso es verdad.
+    for texto, motivo in PROHIBIDO_LI:
+        if re.search(r"<li>[^<]*" + re.escape(texto), t):
+            fallos.append(f"{rel}: aparece {texto!r} como funcion de plan — {motivo}")
+
     for patron, motivo in PROHIBIDO_REGEX:
         for m in re.finditer(patron, t, re.I):
             fallos.append(f"{rel}: aparece {m.group(0)!r} — {motivo}")
@@ -210,6 +227,10 @@ for ruta in htmls():
                 fallos.append(
                     f"{rel}: JSON-LD oferta {nombre!r} con price={precio!r} — "
                     f"los precios reales son {sorted(PRECIOS_SCHEMA)}")
+            if precio in {"190", "490"} and "Anual" not in str(nombre):
+                fallos.append(
+                    f"{rel}: JSON-LD oferta {nombre!r} con price={precio!r} — "
+                    "190/490 solo valen como precio anual (nombre 'Anual')")
 
     # una MENSUALIDAD en dolares que no sea una de las nuestras. Se exige el "/mes" a
     # proposito: el sitio menciona cifras en dolares que no son precios (tasas, multas),
@@ -218,6 +239,43 @@ for ruta in htmls():
         if f"US${m.group(1)}" not in PRECIOS.values():
             ctx = re.sub(r"\s+", " ", t[max(0, m.start() - 70):m.start() + 40])
             fallos.append(f"{rel}: mensualidad US${m.group(1)}/mes desconocida — ...{ctx.strip()}...")
+    for m in re.finditer(r"US\$(\d+)\s*/\s*año", t):
+        if f"US${m.group(1)}" not in PRECIOS_ANUALES.values():
+            ctx = re.sub(r"\s+", " ", t[max(0, m.start() - 70):m.start() + 40])
+            fallos.append(f"{rel}: anualidad US${m.group(1)}/año desconocida — ...{ctx.strip()}...")
+
+# e-CF: desde el anuncio DGII del 30-nov-2026 no hay fecha nueva. Estas frases presentan
+# el 15-nov-2026 como plazo vigente o vencido con sanciones: si alguna vuelve, es que un
+# articulo quedo desactualizado. Las menciones HISTORICAS ("la prorroga del Aviso 06-26
+# vencio el 15 de noviembre de 2026") no estan en esta lista y siguen permitidas.
+ECF_DESACTUALIZADO = [
+    "Fecha límite: 15 nov 2026",
+    "15 nov 2026",
+    "El plazo del e-CF venció el 15 de noviembre de 2026",
+    "El plazo venció el 15 de noviembre de 2026",
+    "tienes hasta el 15 de noviembre de 2026",
+    "tu fecha límite es la misma",
+    "estás fuera de la norma",
+    "el plazo del 15 de noviembre no se extiende",
+    "Dentro de plazo",
+]
+for ruta in htmls():
+    rel = os.path.relpath(ruta, RAIZ)
+    t = open(ruta, encoding="utf-8", errors="replace").read()
+    for frase in ECF_DESACTUALIZADO:
+        if frase in t:
+            fallos.append(f"{rel}: afirma fecha e-CF desactualizada {frase!r} — los plazos definitivos salen en el primer trimestre de 2027, sin fecha definida")
+
+# llms.txt lo leen los bots de IA: un precio corrupto ahi se propaga a las respuestas.
+_llms = os.path.join(RAIZ, "llms.txt")
+if os.path.exists(_llms):
+    _lt = open(_llms, encoding="utf-8").read()
+    for malo in ("RD$", "/bin/bash"):
+        if malo in _lt:
+            fallos.append(f"llms.txt: contiene {malo!r} — precios en US$ (ver VERDAD-COMERCIAL.md)")
+    for bueno in ("US$0", "US$19", "US$49", "US$190", "US$490"):
+        if bueno not in _lt:
+            fallos.append(f"llms.txt: falta el precio {bueno}")
 
 if paginas_con_precio == 0:
     fallos.append("ninguna pagina publica el precio: algo se borro de mas")

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MisCuentas — Software Contable para PYMES en República Dominicana</title>
-  <meta name="description" content="Software contable en línea para PYMES en República Dominicana. Facturación NCF, reportes DGII 606/607, inventario y cuentas por cobrar. Sin contador. Prueba gratis." />
+  <title>MisCuentas — Software contable para PYMEs en RD</title>
+  <meta name="description" content="Software contable en línea para PYMEs en República Dominicana. Facturación NCF, reportes DGII 606/607, inventario y cuentas por cobrar. Prueba gratis." />
 
   <!-- Indexación -->
   <link rel="canonical" href="https://miscuentasrd.com" />
@@ -18,7 +18,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://miscuentasrd.com" />
-  <meta property="og:title" content="MisCuentas — Software Contable para PYMES en República Dominicana" />
+  <meta property="og:title" content="MisCuentas — Software contable para PYMEs en RD" />
   <meta property="og:description" content="Software contable en línea para PYMES en República Dominicana. NCF automático, reportes DGII, inventario. Prueba gratis." />
   <meta property="og:image" content="https://miscuentasrd.com/screenshots/og-home-miscuentas.png" />
   <meta property="og:image:width" content="1200" />
@@ -28,7 +28,7 @@
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="MisCuentas — Software Contable para PYMES en República Dominicana" />
+  <meta name="twitter:title" content="MisCuentas — Software contable para PYMEs en RD" />
   <meta name="twitter:description" content="Software contable para PYMES dominicanas. NCF, DGII, inventario, CxC/CxP. Prueba gratis." />
   <meta name="twitter:image" content="https://miscuentasrd.com/screenshots/og-home-miscuentas.png" />
 
@@ -216,7 +216,7 @@
           "name": "¿Cuánto cuesta MisCuentas?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MisCuentas tiene tres planes: Free (gratis para siempre), Básico (US$19/mes, para micro-negocios) y Pro (US$49/mes, hasta 5 empresas para contadores)."
+            "text": "MisCuentas tiene tres planes: Free (gratis para siempre), Básico (US$19/mes, para micro-negocios) y Pro (US$49/mes, hasta 5 empresas para contadores). También hay opción anual: Básico US$190/año y Pro US$490/año (pagas 10 meses, 2 gratis)."
           }
         },
         {
@@ -256,7 +256,7 @@
           "name": "¿Puedo cambiar de plan cuando quiera?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. Puedes subir o bajar de plan cuando quieras; escríbenos por WhatsApp y lo ajustamos. Si cancelas un plan de pago, tu cuenta sigue en Free y no pierdes tus datos."
+            "text": "Sí. Puedes subir o bajar de plan cuando quieras desde /upgrade en la app. Si cancelas un plan de pago, tu cuenta sigue en Free y no pierdes tus datos."
           }
         },
         {
@@ -275,7 +275,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     /* Etiqueta que existe para el lector de pantalla pero no ocupa sitio. No se
@@ -985,7 +986,7 @@
     <div class="cnt-right rv d2">
       <div class="cnt-tag">Plan Pro</div>
       <div class="cnt-price-big">US$49</div>
-      <div class="cnt-price-sub">/mes · aprox. RD$2,850 · hasta 5 empresas</div>
+      <div class="cnt-price-sub">/mes · aprox. RD$2,850 · o US$490/año · hasta 5 empresas</div>
       <div class="cnt-feats">
         <div class="cnt-feat">Hasta 5 empresas</div>
         <div class="cnt-feat">Hasta 3 usuarios</div>
@@ -996,10 +997,10 @@
         <div class="cnt-feat">Exportación CSV</div>
         <div class="cnt-feat">Soporte</div>
       </div>
-      <a href="https://wa.me/18294432019?text=Hola%2C%20soy%20contador%20y%20me%20interesa%20el%20plan%20Pro%20de%20MisCuentas" class="btn btn-cta btn-full" target="_blank" rel="noopener">
-        Hablar con ventas →
+      <a href="https://app.miscuentasrd.com/?registro=1" class="btn btn-cta btn-full">
+        Crear cuenta Pro →
       </a>
-      <p style="font-size:.78rem;color:var(--t3);text-align:center;margin-top:.75rem">Activación manual por WhatsApp · Sin contrato</p>
+      <p style="font-size:.78rem;color:var(--t3);text-align:center;margin-top:.75rem">Pago con tarjeta vía Polar · Sin contrato</p>
     </div>
   </div>
 </section>
@@ -1032,6 +1033,7 @@
       <div class="pname">Básico</div>
       <div class="pamount">US$19</div>
       <div class="pper">/mes · aprox. RD$1,100</div>
+      <div class="pper">o US$190/año · 2 meses gratis</div>
       <div class="pdesc">Para micro-negocios y emprendedores.</div>
       <ul class="pfeats">
         <li>1 empresa</li>
@@ -1040,13 +1042,14 @@
         <li>Clientes y proveedores sin límite</li>
         <li>Reportes DGII 606/607/608</li>
       </ul>
-      <a href="https://wa.me/18294432019?text=Hola%2C%20quiero%20adquirir%20el%20plan%20B%C3%A1sico%20de%20MisCuentas" class="btn btn-ghost btn-full" target="_blank" rel="noopener">Adquirir por WhatsApp</a>
+      <a href="https://app.miscuentasrd.com/?registro=1" class="btn btn-ghost btn-full">Crear cuenta y elegir plan</a>
     </div>
     <div class="pc feat rv d2">
       <div class="ptag">Más popular</div>
       <div class="pname">Pro</div>
       <div class="pamount">US$49</div>
       <div class="pper">/mes · aprox. RD$2,850</div>
+      <div class="pper">o US$490/año · 2 meses gratis</div>
       <div class="pdesc">Para contadores con múltiples clientes.</div>
       <ul class="pfeats">
         <li>Hasta 5 empresas</li>
@@ -1056,13 +1059,12 @@
         <li>Estado de Resultados y balanza</li>
         <li>Cierres mensuales y anuales</li>
         <li>Exportación CSV</li>
-        <li>Conciliación bancaria</li>
         <li>Soporte</li>
       </ul>
-      <a href="https://wa.me/18294432019?text=Hola%2C%20quiero%20adquirir%20el%20plan%20Pro%20de%20MisCuentas" class="btn btn-cta btn-full" target="_blank" rel="noopener">Adquirir por WhatsApp</a>
+      <a href="https://app.miscuentasrd.com/?registro=1" class="btn btn-cta btn-full">Crear cuenta y elegir plan</a>
     </div>
   </div>
-  <p style="text-align:center;color:var(--t3);font-size:.8rem;margin-top:2rem">Todos los planes incluyen: 14 días de prueba gratis · Sin tarjeta de crédito · Los planes de pago están en dólares (US$), facturación mensual</p>
+  <p style="text-align:center;color:var(--t3);font-size:.8rem;margin-top:2rem">Todos los planes incluyen: 14 días de prueba gratis · Sin tarjeta de crédito · Los planes de pago están en dólares (US$), facturación mensual o anual (Básico US$190/año, Pro US$490/año: pagas 10 meses, 2 gratis)</p>
 </section>
 
 <!-- CONTACT -->
@@ -1181,7 +1183,7 @@
           <span style="color:var(--o);font-size:1.3rem;flex-shrink:0;">+</span>
         </summary>
         <div style="padding:0 22px 18px;color:var(--t2);font-size:.93rem;line-height:1.6;border-top:1px solid rgba(255,255,255,.06);">
-          MisCuentas tiene tres planes: <strong style="color:var(--t);">Free</strong> (gratis para siempre), <strong style="color:var(--t);">Básico</strong> (US$19/mes, para micro-negocios) y <strong style="color:var(--t);">Pro</strong> (US$49/mes, hasta 5 empresas para contadores).
+          MisCuentas tiene tres planes: <strong style="color:var(--t);">Free</strong> (gratis para siempre), <strong style="color:var(--t);">Básico</strong> (US$19/mes, para micro-negocios) y <strong style="color:var(--t);">Pro</strong> (US$49/mes, hasta 5 empresas para contadores). También hay opción anual: Básico US$190/año y Pro US$490/año.
         </div>
       </details>
 
@@ -1231,7 +1233,7 @@
           <span style="color:var(--o);font-size:1.3rem;flex-shrink:0;">+</span>
         </summary>
         <div style="padding:0 22px 18px;color:var(--t2);font-size:.93rem;line-height:1.6;border-top:1px solid rgba(255,255,255,.06);">
-          Sí. Puedes subir o bajar de plan cuando quieras; escríbenos por WhatsApp y lo ajustamos. Si cancelas un plan de pago, tu cuenta sigue en Free y no pierdes tus datos.
+          Sí. Puedes subir o bajar de plan cuando quieras desde /upgrade en la app. Si cancelas un plan de pago, tu cuenta sigue en Free y no pierdes tus datos.
         </div>
       </details>
 

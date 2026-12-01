@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Seguridad en MisCuentas | Qué protege tus datos y cómo se comprueba</title>
-<meta name="description" content="Cómo protege MisCuentas los datos de tu negocio: cifrado en tránsito con HSTS, contraseñas con scrypt, respaldos cifrados diarios con copia fuera del servidor y control de acceso por rol.">
+<title>Seguridad en MisCuentas | Tus datos protegidos</title>
+<meta name="description" content="Cómo MisCuentas protege tus datos: cifrado, copias de seguridad, accesos por roles y qué se comprueba antes de cada cambio.">
 <meta name="robots" content="index, follow">
 
 <meta property="og:title" content="Tus datos financieros merecen controles claros">
@@ -15,10 +15,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tus datos financieros merecen controles claros">
+<meta name="twitter:description" content="Cifrado en tránsito, contraseñas con scrypt, respaldos cifrados diarios y acceso por rol. Sin promesas que no podamos enseñar.">
 <meta name="twitter:image" content="https://miscuentasrd.com/screenshots/og-security.png">
 
 <link rel="canonical" href="https://miscuentasrd.com/seguridad">
 <link rel="icon" href="favicon.ico">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
@@ -125,12 +128,32 @@
     gtag('event', 'cta_register_click', {source_page: 'seguridad', cta_location: loc, plan_intent: 'unknown'});
   });
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://miscuentasrd.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Seguridad en MisCuentas",
+      "item": "https://miscuentasrd.com/seguridad"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <nav>
-  <a href="index.html" class="logo"><img src="logo.png" alt="MisCuentas Contable">MisCuentas</a>
+  <a href="/" class="logo"><img src="logo.png" alt="MisCuentas Contable">MisCuentas</a>
   <div style="display:flex;gap:10px;align-items:center">
-    <a href="index.html#precios" class="btn btn-ghost">Ver planes</a>
+    <a href="/#precios" class="btn btn-ghost">Ver planes</a>
     <a href="https://app.miscuentasrd.com/?registro=1" class="btn btn-cta">Probar gratis</a>
   </div>
 </nav>
@@ -270,9 +293,9 @@
 
 <footer>
   <div class="wrap">
-    <p>© 2026 MisCuentas Contable · <a href="index.html">Inicio</a>
-       · <a href="contadores.html">Para contadores</a>
-       · <a href="migracion.html">Migración</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></p>
+    <p>© 2026 MisCuentas Contable · <a href="/">Inicio</a>
+       · <a href="contadores">Para contadores</a>
+       · <a href="migracion">Migración</a> · <a href="privacidad">Privacidad</a> · <a href="terminos">Términos</a></p>
   </div>
 </footer>
 </body>

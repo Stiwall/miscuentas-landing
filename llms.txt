@@ -23,11 +23,19 @@ MisCuentas Contable es una plataforma SaaS de contabilidad diseñada específica
 - Multi-usuario con roles (administrador, cajero, contador)
 - Panel multi-empresa para contadores
 
-## Planes y precios (en pesos dominicanos)
+## Planes y precios (en dólares estadounidenses)
 
-- **Free**: RD/bin/bash/mes — funciones básicas, ideal para empezar
-- **Básico**: RD90/mes — para negocios pequeños
-- **Pro**: RD,490/mes — para negocios en crecimiento con inventario
+- **Free**: US$0/mes — funciones básicas, ideal para empezar
+- **Básico**: US$19/mes o US$190/año — para negocios pequeños
+- **Pro**: US$49/mes o US$490/año — para negocios en crecimiento con inventario
+
+El pago anual cobra 10 meses (dos gratis). La contratación es en la app (registro → /upgrade → Polar); no se contrata por WhatsApp.
+
+## Facturación electrónica (e-CF)
+
+MisCuentas no emite e-CF: la autorización y certificación como emisor las tramita cada contribuyente, y el e-CF se emite con el Facturador Gratuito de la DGII. MisCuentas registra los comprobantes ya emitidos y genera los reportes DGII.
+
+El 30 de noviembre de 2026 la DGII anunció que no hay fecha nueva para el e-CF: los plazos definitivos se anuncian en el primer trimestre de 2027, sin fecha definida y sin sanciones para los no incorporados.
 
 ## Demo
 
@@ -41,4 +49,4 @@ MisCuentas Contable es una plataforma SaaS de contabilidad diseñada específica
 - Instagram: @miscuentasrd
 - País: República Dominicana
 
-## Última actualización: 2026-06-09
+## Última actualización: 2026-12-01

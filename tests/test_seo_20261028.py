@@ -53,6 +53,6 @@ class SeoPublico(unittest.TestCase):
         ns={'x':'http://www.sitemaps.org/schemas/sitemap/0.9'}
         entry=next(x for x in root.findall('x:url',ns) if x.find('x:loc',ns).text.endswith('/blog/miscuentas-vs-excel'))
         self.assertEqual(entry.find('x:lastmod',ns).text,art['dateModified'])
-        self.assertEqual(art['dateModified'],'2026-10-28')
+        self.assertEqual(art['dateModified'],'2026-12-01')
 
 if __name__=='__main__':unittest.main(verbosity=2)

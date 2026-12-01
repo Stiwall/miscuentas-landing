@@ -1,4 +1,4 @@
-import unittest
+import unittest, urllib.request, xml.etree.ElementTree as ET
 import test_seo_20261028 as soporte
 class ServidorSEO(unittest.TestCase):
  setUpClass = classmethod(soporte.SeoPublico.setUpClass.__func__)
@@ -20,3 +20,44 @@ class ComparativaActual(ServidorSEO):
  def test_guias_conectan_producto(self):
   for slug,target in [('como-hacer-606-607-dgii','/app-contable'),('software-contable-republica-dominicana','/contadores')]:
    self.assertTrue(self.html('/blog/'+slug).select('a[href="'+target+'"]'))
+
+class SeoDiciembre(ServidorSEO):
+    # Frases que presentan el 15-nov-2026 como plazo vigente/vencido. Las menciones
+    # HISTORICAS ("la prorroga del Aviso 06-26 vencio el 15 de noviembre de 2026") no
+    # estan aqui y siguen permitidas.
+    FRASES_ECF = ["Fecha límite: 15 nov 2026", "15 nov 2026",
+        "El plazo del e-CF venció el 15 de noviembre de 2026",
+        "El plazo venció el 15 de noviembre de 2026",
+        "tienes hasta el 15 de noviembre de 2026",
+        "tu fecha límite es la misma", "estás fuera de la norma",
+        "el plazo del 15 de noviembre no se extiende", "Dentro de plazo"]
+    def paginas(self):
+        with urllib.request.urlopen(self.base + '/sitemap.xml', timeout=5) as r:
+            root = ET.fromstring(r.read())
+        ns = {'x': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+        return [u.find('x:loc', ns).text.replace('https://miscuentasrd.com', '') or '/'
+                for u in root.findall('x:url', ns)]
+    def test_ninguna_pagina_afirma_fecha_ecf_vieja(self):
+        for slug in self.paginas():
+            t = self.html(slug).get_text(' ', strip=True)
+            for frase in self.FRASES_ECF:
+                self.assertNotIn(frase, t, slug)
+    def test_ecf_dice_primer_trimestre_2027(self):
+        for slug in ['/ecf', '/calculadora-ecf', '/blog/ecf-plazo-vencido-que-hacer',
+                      '/blog/guia-ecf-republica-dominicana-2026', '/blog/prorroga-ecf-15-noviembre-2026',
+                      '/blog/como-habilitarse-facturador-electronico-dgii',
+                      '/blog/facturador-gratuito-dgii-software-contable',
+                      '/blog/que-es-el-ncf-republica-dominicana']:
+            self.assertIn('primer trimestre de 2027', self.html(slug).get_text(' ', strip=True), slug)
+    def test_precios_anuales(self):
+        for slug in ['/', '/precios']:
+            t = self.html(slug).get_text(' ', strip=True)
+            self.assertIn('US$190', t, slug)
+            self.assertIn('US$490', t, slug)
+    def test_llms_sin_pesos_ni_bash(self):
+        with urllib.request.urlopen(self.base + '/llms.txt', timeout=5) as r:
+            t = r.read().decode('utf-8')
+        self.assertNotIn('RD$', t)
+        self.assertNotIn('/bin/bash', t)
+        for x in ['US$0', 'US$19', 'US$49', 'US$190', 'US$490', '2026-12-01']:
+            self.assertIn(x, t)
