@@ -23,6 +23,11 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+<!-- JSON-LD Product: las ofertas son SOLO los planes de pago. Google exige price > 0
+     para merchant listings (developers.google.com/search/docs/appearance/structured-data/merchant-listing):
+     el plan Free (US$0) no es una compra y dejaba la ficha como no válida. El plan Free
+     sigue visible en la página y en el FAQPage de abajo. Sin envío ni devolución física:
+     es un SaaS, así que no lleva shippingDetails ni hasMerchantReturnPolicy inventados. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -30,13 +35,17 @@
   "name": "MisCuentas Contable",
   "description": "Software contable para PYMEs y contadores en República Dominicana: facturación, inventario, cuentas por cobrar y pagar, y reportes DGII 606/607/608.",
   "url": "https://miscuentasrd.com/precios",
+  "image": [
+    "https://miscuentasrd.com/screenshots/screenshot-dashboard.jpg",
+    "https://miscuentasrd.com/screenshots/home-hero-dashboard-1600w.webp",
+    "https://miscuentasrd.com/screenshots/og.png"
+  ],
   "brand": { "@type": "Brand", "name": "MisCuentas" },
   "offers": [
-    { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "1 empresa, 30 facturas al mes, 10 clientes, 1 usuario, ingresos y gastos, reportes DGII 606/607/608." },
-    { "@type": "Offer", "name": "Básico", "price": "19", "priceCurrency": "USD", "description": "1 empresa, 300 facturas al mes, inventario completo, clientes y proveedores sin límite, reportes DGII 606/607/608." },
-    { "@type": "Offer", "name": "Pro", "price": "49", "priceCurrency": "USD", "description": "Hasta 5 empresas, hasta 3 usuarios, facturas ilimitadas, panel multi-empresa, Estado de Resultados, cierres y exportación CSV." },
-    { "@type": "Offer", "name": "Básico Anual", "price": "190", "priceCurrency": "USD", "description": "Plan Básico por 12 meses: se cobran 10 meses (US$190), dos gratis." },
-    { "@type": "Offer", "name": "Pro Anual", "price": "490", "priceCurrency": "USD", "description": "Plan Pro por 12 meses: se cobran 10 meses (US$490), dos gratis." }
+    { "@type": "Offer", "name": "Básico", "price": "19", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://miscuentasrd.com/precios", "description": "1 empresa, 300 facturas al mes, inventario completo, clientes y proveedores sin límite, reportes DGII 606/607/608." },
+    { "@type": "Offer", "name": "Pro", "price": "49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://miscuentasrd.com/precios", "description": "Hasta 5 empresas, hasta 3 usuarios, facturas ilimitadas, panel multi-empresa, Estado de Resultados, cierres y exportación CSV." },
+    { "@type": "Offer", "name": "Básico Anual", "price": "190", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://miscuentasrd.com/precios", "description": "Plan Básico por 12 meses: se cobran 10 meses (US$190), dos gratis." },
+    { "@type": "Offer", "name": "Pro Anual", "price": "490", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://miscuentasrd.com/precios", "description": "Plan Pro por 12 meses: se cobran 10 meses (US$490), dos gratis." }
   ]
 }
 </script>

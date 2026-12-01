@@ -277,6 +277,56 @@ if os.path.exists(_llms):
         if bueno not in _lt:
             fallos.append(f"llms.txt: falta el precio {bueno}")
 
+# Datos estructurados de /precios (1-dic-2026): Search Console marco 2 avisos —
+# 1 problema no critico de fragmentos de producto y 1 ficha de comercio no valida.
+# Causa segun Google (developers.google.com/search/docs/appearance/structured-data/merchant-listing):
+# - merchant listing exige `image` en Product (requerido): no estaba.
+# - `availability` en cada Offer (recomendado, pero Search Console lo marca como
+#   problema no critico en fragmentos de producto): no estaba.
+# - merchant listing exige price > 0: la oferta Free (US$0) no es una compra y no
+#   puede ir en las ofertas del Product. El plan Free sigue en la pagina y en el FAQ.
+# Sin shippingDetails ni hasMerchantReturnPolicy: es un SaaS, no hay envio fisico
+# ni politica de devolucion documentada; inventarlos seria mentir. Esos dos campos
+# seguiran como aviso NO critico en Search Console y eso es lo correcto.
+_PRECIOS_HTML = os.path.join(RAIZ, "precios.html")
+_t_precios = open(_PRECIOS_HTML, encoding="utf-8", errors="replace").read()
+_productos = []
+for _m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', _t_precios, re.S):
+    try:
+        _d = json.loads(_m.group(1))
+    except json.JSONDecodeError:
+        continue
+    if isinstance(_d, dict) and _d.get("@type") == "Product":
+        _productos.append(_d)
+if len(_productos) != 1:
+    fallos.append(f"precios.html: se esperaba 1 JSON-LD Product y hay {len(_productos)}")
+else:
+    _prod = _productos[0]
+    if not _prod.get("image") or not isinstance(_prod.get("image"), list):
+        fallos.append("precios.html: Product sin `image` — Google lo exige para merchant listings (ficha no valida)")
+    _ofertas = _prod.get("offers")
+    if not isinstance(_ofertas, list) or not _ofertas:
+        fallos.append("precios.html: Product sin `offers`")
+    else:
+        _vistos = set()
+        for _o in _ofertas:
+            _nombre = _o.get("name") or "sin nombre"
+            try:
+                _precio = float(_o.get("price", ""))
+            except (TypeError, ValueError):
+                _precio = -1
+            _vistos.add(str(_o.get("price", "")).strip())
+            if _precio <= 0:
+                fallos.append(f"precios.html: oferta {_nombre!r} con price={_o.get('price')!r} — merchant listing exige price > 0; el plan Free no va en las ofertas del Product")
+            if _o.get("availability") != "https://schema.org/InStock":
+                fallos.append(f"precios.html: oferta {_nombre!r} sin availability InStock — Search Console lo marca como problema no critico de fragmentos de producto")
+            if _o.get("itemCondition") != "https://schema.org/NewCondition":
+                fallos.append(f"precios.html: oferta {_nombre!r} sin itemCondition NewCondition")
+            if _o.get("url") != "https://miscuentasrd.com/precios":
+                fallos.append(f"precios.html: oferta {_nombre!r} sin url a /precios")
+        if _vistos != {"19", "49", "190", "490"}:
+            fallos.append(f"precios.html: ofertas del Product con precios {sorted(_vistos)} — se esperan 19, 49, 190, 490 (planes de pago; Free fuera por price > 0)")
+
 if paginas_con_precio == 0:
     fallos.append("ninguna pagina publica el precio: algo se borro de mas")
 

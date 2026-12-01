@@ -1,4 +1,5 @@
 import unittest, urllib.request, xml.etree.ElementTree as ET
+import json
 import test_seo_20261028 as soporte
 class ServidorSEO(unittest.TestCase):
  setUpClass = classmethod(soporte.SeoPublico.setUpClass.__func__)
@@ -61,6 +62,29 @@ class SeoDiciembre(ServidorSEO):
         self.assertNotIn('/bin/bash', t)
         for x in ['US$0', 'US$19', 'US$49', 'US$190', 'US$490', '2026-12-01']:
             self.assertIn(x, t)
+
+    def test_precios_product_jsonld_sin_avisos(self):
+        # 1-dic-2026: Search Console marco 2 avisos en /precios (fragmentos de
+        # producto no critico + ficha de comercio no valida). Google exige `image`
+        # en Product, `availability` en cada Offer y price > 0 en merchant listings.
+        p = self.html('/precios')
+        productos = []
+        for s in p.find_all('script', type='application/ld+json'):
+            try:
+                d = json.loads(s.string or '')
+            except ValueError:
+                continue
+            if isinstance(d, dict) and d.get('@type') == 'Product':
+                productos.append(d)
+        self.assertEqual(len(productos), 1, 'se esperaba 1 JSON-LD Product en /precios')
+        prod = productos[0]
+        self.assertTrue(prod.get('image'), 'Product sin image (requerido para merchant listing)')
+        ofertas = prod.get('offers') or []
+        self.assertEqual(sorted(str(o.get('price')) for o in ofertas), ['19', '190', '49', '490'])
+        for o in ofertas:
+            self.assertGreater(float(o['price']), 0, o.get('name'))
+            self.assertEqual(o.get('availability'), 'https://schema.org/InStock', o.get('name'))
+            self.assertEqual(o.get('priceCurrency'), 'USD', o.get('name'))
 
     # Punto ciego de la revision 1-dic-2026 (observacion nº 1): los 16 tests
     # pasaban pese a que dos articulos amenazaban con multas/sanciones por no
