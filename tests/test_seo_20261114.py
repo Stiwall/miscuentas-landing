@@ -61,3 +61,27 @@ class SeoDiciembre(ServidorSEO):
         self.assertNotIn('/bin/bash', t)
         for x in ['US$0', 'US$19', 'US$49', 'US$190', 'US$490', '2026-12-01']:
             self.assertIn(x, t)
+
+    # Punto ciego de la revision 1-dic-2026 (observacion nº 1): los 16 tests
+    # pasaban pese a que dos articulos amenazaban con multas/sanciones por no
+    # haberse habilitado, sin acotar a medianos/Grandes ni al anuncio DGII del
+    # 30-nov-2026 (sin sanciones para los no incorporados, plazos T1-2027).
+    FRASES_SANCION_SIN_ACOTAR = ["estabas fuera de plazo",
+        "completa la certificación antes de la fecha aplicable",
+        "Qué pasa si dejas vencer el plazo",
+        "Los comprobantes serie B no sustituyen al e-CF cuando tu plazo ya venció",
+        "No sustituyen al e-CF si tu fecha ya venció. La inactivación de NCF"]
+    def test_sanciones_ecf_sin_amenaza_sin_acotar(self):
+        for slug in self.paginas():
+            t = self.html(slug).get_text(' ', strip=True)
+            for frase in self.FRASES_SANCION_SIN_ACOTAR:
+                self.assertNotIn(frase, t, slug)
+    def test_sanciones_ecf_acotadas_con_anuncio_30nov(self):
+        t = self.html('/blog/prorroga-ecf-15-noviembre-2026').get_text(' ', strip=True)
+        i = t.find('¿Puedo seguir con comprobantes serie B')
+        self.assertGreater(i, -1)
+        self.assertIn('primer trimestre de 2027', t[i:i+600])
+        g = self.html('/blog/guia-ecf-republica-dominicana-2026').get_text(' ', strip=True)
+        j = g.find('¿Qué pasa si no migro')
+        self.assertGreater(j, -1)
+        self.assertTrue('sin sanciones' in g[j:j+1200] or 'no hay sanciones' in g[j:j+1200])
