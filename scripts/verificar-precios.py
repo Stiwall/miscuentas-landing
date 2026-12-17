@@ -47,21 +47,28 @@ PROHIBIDO = [
     ("add-on RD$300", "el 606/607 no esta cerrado por plan: /api/dgii/* no lo cobra"),
     ("Usuarios ilimitados", "Pro tiene max_users: 3 en planPermissions.js"),
     ("Todos los reportes DGII", "606/607/608 no estan cerrados por plan: son iguales en Free, Basico y Pro"),
-    # NOTA 1-dic-2026: "Conciliación/Reconciliación bancaria" NO esta aqui: la tabla
-    # comparativa de precios.html la muestra con ✓ en los 3 planes (verdad: la tienen
-    # todos, /api/conciliacion* solo lleva authMiddleware). Solo se prohibe como
-    # funcion de un plan concreto, y eso se vigila en PROHIBIDO_LI (abajo).
+    # Beneficios 17-dic-2026 (planPermissions.js de develop): Pro sube a 10 empresas y
+    # ningun cliente puede dar acceso a otra persona (POST /api/user-roles es solo del
+    # admin global y las sub-empresas del panel no tienen correo para entrar). Ni el
+    # numero viejo ni la promesa de usuarios por persona pueden volver.
+    ("Hasta 5 empresas", "Pro tiene max_empresas: 10 desde el 17-dic-2026"),
+    ("hasta 5 empresas", "Pro tiene max_empresas: 10 desde el 17-dic-2026"),
+    ("Hasta 3 usuarios", "un cliente no puede invitar usuarios: /api/user-roles es solo del admin global"),
+    ("hasta 3 usuarios", "un cliente no puede invitar usuarios: /api/user-roles es solo del admin global"),
+    ("Das acceso por persona", "no existe acceso por persona para el cliente: /api/user-roles es solo del admin global"),
+    ("roles por persona", "no existe acceso por persona para el cliente: /api/user-roles es solo del admin global"),
+    ("10 clientes", "Free tiene max_clientes: 25 desde el 17-dic-2026"),
 ]
 
 # Lo mismo, pero cuando la frase se puede escribir de diez maneras. La lista de arriba
 # tenia "cobra en pesos dominicanos" exacto y el articulo de la comparativa decia "cobre
 # en pesos": se colo por una conjugacion y estuvo meses atacando a Alegra por cobrar en
 # dolares, que es justo lo que hacemos nosotros.
-# Solo como <li> de plan: en la tabla comparativa es verdad (✓ en los 3 planes).
-PROHIBIDO_LI = [
-    ("Reconciliación bancaria", "/api/conciliacion* solo lleva authMiddleware: la tienen todos los planes"),
-    ("Conciliación bancaria", "NO es de Pro: /api/conciliacion* solo lleva authMiddleware, la tienen todos los planes (reaparecio en 6efd736 y se quito el 1-dic-2026)"),
-]
+# Conciliacion bancaria: desde 3668c28 (30-nov-2026, en main) /api/conciliacion* lleva
+# requireFeature('conciliacion') y solo la tiene Pro con suscripcion activa. La regla
+# de agosto (prohibirla como <li> de plan) quedo al reves; ahora lo prohibido es
+# marcarla con ✓ en las columnas Free o Basico de una tabla comparativa.
+CONCILIACION_FILA = re.compile(r"<tr><td>(?:Conciliación|Reconciliación) bancaria</td>(.*?)</tr>", re.S)
 
 PROHIBIDO_REGEX = [
     (r"cobr\w*\s+(?:\w+\s+){0,3}?en\s+pesos", "argumento de moneda: solo se cobra en USD"),
@@ -170,11 +177,10 @@ for ruta in htmls():
         if texto in t:
             fallos.append(f"{rel}: aparece {texto!r} — {motivo}")
 
-    # Conciliacion bancaria: prohibida solo como item de lista de un plan (<li>).
-    # En la tabla comparativa aparece con ✓ en Free/Basico/Pro y eso es verdad.
-    for texto, motivo in PROHIBIDO_LI:
-        if re.search(r"<li>[^<]*" + re.escape(texto), t):
-            fallos.append(f"{rel}: aparece {texto!r} como funcion de plan — {motivo}")
+    for m in CONCILIACION_FILA.finditer(t):
+        celdas = re.findall(r"<td[^>]*>(.*?)</td>", m.group(1))
+        if any("✓" in c for c in celdas[:2]):
+            fallos.append(f"{rel}: conciliacion bancaria con ✓ en Free o Basico — es solo de Pro desde 3668c28")
 
     for patron, motivo in PROHIBIDO_REGEX:
         for m in re.finditer(patron, t, re.I):

@@ -42,8 +42,8 @@
   ],
   "brand": { "@type": "Brand", "name": "MisCuentas" },
   "offers": [
-    { "@type": "Offer", "name": "Básico", "price": "19", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://miscuentasrd.com/precios", "description": "1 empresa, 300 facturas al mes, inventario completo, clientes y proveedores sin límite, reportes DGII 606/607/608." },
-    { "@type": "Offer", "name": "Pro", "price": "49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://miscuentasrd.com/precios", "description": "Hasta 5 empresas, hasta 3 usuarios, facturas ilimitadas, panel multi-empresa, Estado de Resultados, cierres y exportación CSV." },
+    { "@type": "Offer", "name": "Básico", "price": "19", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://miscuentasrd.com/precios", "description": "1 empresa, 300 facturas al mes, inventario completo, clientes y proveedores sin límite, cotizaciones ilimitadas, reportes DGII 606/607/608 y exportación CSV." },
+    { "@type": "Offer", "name": "Pro", "price": "49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://miscuentasrd.com/precios", "description": "Hasta 10 empresas, facturas ilimitadas, panel multi-empresa, Estado de Resultados, cierres, conciliación bancaria y exportación CSV." },
     { "@type": "Offer", "name": "Básico Anual", "price": "190", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://miscuentasrd.com/precios", "description": "Plan Básico por 12 meses: se cobran 10 meses (US$190), dos gratis." },
     { "@type": "Offer", "name": "Pro Anual", "price": "490", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://miscuentasrd.com/precios", "description": "Plan Pro por 12 meses: se cobran 10 meses (US$490), dos gratis." }
   ]
@@ -57,7 +57,7 @@
     {
       "@type": "Question",
       "name": "¿MisCuentas tiene un plan gratis?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Sí. El plan Free es gratis para siempre: 1 empresa, 30 facturas al mes, 10 clientes, 1 usuario, ingresos y gastos. No se borra nada de lo que registraste." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Sí. El plan Free es gratis para siempre: 1 empresa, 30 facturas al mes, 25 clientes, 15 proveedores, 15 cotizaciones al mes, ingresos y gastos, reportes DGII 606/607/608 y exportación CSV de tus datos. No se borra nada de lo que registraste." }
     },
     {
       "@type": "Question",
@@ -260,10 +260,11 @@
         <ul class="pfeats">
           <li>1 empresa</li>
           <li>30 facturas/mes</li>
-          <li>10 clientes</li>
-          <li>1 usuario</li>
+          <li>25 clientes y 15 proveedores</li>
+          <li>15 cotizaciones/mes</li>
           <li>Ingresos y gastos</li>
           <li>Reportes DGII 606/607/608</li>
+          <li>Exportación CSV de tus datos</li>
         </ul>
         <a href="https://app.miscuentasrd.com/?registro=1" class="btn btn-ghost btn-full">Empezar gratis</a>
       </div>
@@ -278,7 +279,10 @@
           <li>300 facturas/mes</li>
           <li>Inventario completo</li>
           <li>Clientes y proveedores sin límite</li>
+          <li>Cotizaciones ilimitadas</li>
+          <li>Hasta 50 activos fijos</li>
           <li>Reportes DGII 606/607/608</li>
+          <li>Exportación CSV de tus datos</li>
         </ul>
         <a href="https://app.miscuentasrd.com/?registro=1" class="btn btn-ghost btn-full">Crear cuenta y elegir plan</a>
       </div>
@@ -290,13 +294,12 @@
         <div class="pper">o US$490/año · 2 meses gratis</div>
         <div class="pdesc">Para contadores con múltiples clientes.</div>
         <ul class="pfeats">
-          <li>Hasta 5 empresas</li>
-          <li>Hasta 3 usuarios</li>
+          <li>Hasta 10 empresas</li>
           <li>Facturas ilimitadas</li>
           <li>Panel multi-empresa</li>
           <li>Estado de Resultados y balanza</li>
           <li>Cierres mensuales y anuales</li>
-          <li>Exportación CSV</li>
+          <li>Conciliación bancaria</li>
           <li>Soporte</li>
         </ul>
         <a href="https://app.miscuentasrd.com/?registro=1" class="btn btn-cta btn-full">Crear cuenta y elegir plan</a>
@@ -317,18 +320,22 @@
         </thead>
         <tbody>
           <tr><td>Precio mensual</td><td>US$0</td><td>US$19</td><td>US$49</td></tr>
-          <tr><td>Empresas</td><td>1</td><td>1</td><td>Hasta 5</td></tr>
+          <tr><td>Empresas</td><td>1</td><td>1</td><td>Hasta 10</td></tr>
           <tr><td>Facturas</td><td>30/mes</td><td>300/mes</td><td>Ilimitadas</td></tr>
           <tr><td>Ingresos y gastos</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
           <tr><td>Inventario</td><td class="no">—</td><td class="yes">✓ Completo</td><td class="yes">✓ Completo</td></tr>
-          <tr><td>Clientes y proveedores</td><td>10 clientes</td><td class="yes">Sin límite</td><td class="yes">Sin límite</td></tr>
-          <tr><td>Usuarios</td><td>1</td><td>1</td><td>Hasta 3</td></tr>
+          <tr><td>Clientes</td><td>25</td><td class="yes">Sin límite</td><td class="yes">Sin límite</td></tr>
+          <tr><td>Proveedores</td><td>15</td><td class="yes">Sin límite</td><td class="yes">Sin límite</td></tr>
+          <tr><td>Cotizaciones</td><td>15/mes</td><td class="yes">Ilimitadas</td><td class="yes">Ilimitadas</td></tr>
+          <tr><td>Activos fijos</td><td>10</td><td>50</td><td class="yes">Sin límite</td></tr>
+          <tr><td>Asientos manuales</td><td>50/mes</td><td class="yes">Sin límite</td><td class="yes">Sin límite</td></tr>
           <tr><td>Reportes DGII 606/607/608</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-          <tr><td>Conciliación bancaria</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Conciliación bancaria</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
           <tr><td>Panel multi-empresa</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
           <tr><td>Estado de Resultados y balanza</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
           <tr><td>Cierres mensuales y anuales</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
-          <tr><td>Exportación CSV</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>Exportación CSV de tus datos</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Bot de Telegram</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
           <tr><td>Soporte</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
         </tbody>
       </table>
@@ -343,15 +350,15 @@
     <div class="grid">
       <div class="card">
         <h3>Estoy empezando, solo yo</h3>
-        <p>Free te alcanza para llevar ingresos y gastos de una empresa: 30 facturas al mes y 10 clientes. Cuando necesites más, Básico (US$19) sube el techo a 300 facturas al mes, con inventario completo y reportes DGII.</p>
+        <p>Free te alcanza para llevar ingresos y gastos de una empresa: 30 facturas al mes, 25 clientes, 15 proveedores y 15 cotizaciones al mes. Cuando necesites más, Básico (US$19) sube el techo a 300 facturas al mes, con inventario completo, clientes y cotizaciones sin límite.</p>
       </div>
       <div class="card">
         <h3>Mi negocio vende todos los días y tiene inventario</h3>
-        <p>Básico (US$19) es el plan para negocios con inventario: 300 facturas al mes, inventario completo y reportes DGII 606/607/608 incluidos. Ten en cuenta: el Estado de Resultados, los cierres y la exportación CSV son del plan Pro.</p>
+        <p>Básico (US$19) es el plan para negocios con inventario: 300 facturas al mes, inventario completo y reportes DGII 606/607/608 incluidos. Ten en cuenta: el Estado de Resultados, los cierres y la conciliación bancaria son del plan Pro.</p>
       </div>
       <div class="card">
         <h3>Soy contador y llevo varios clientes</h3>
-        <p>Pro (US$49) te da hasta 5 empresas en un solo panel, hasta 3 usuarios, Estado de Resultados, cierres y exportación CSV. El detalle está en <a href="/contadores">MisCuentas para contadores</a>.</p>
+        <p>Pro (US$49) te da hasta 10 empresas en un solo panel, Estado de Resultados, cierres y conciliación bancaria. El detalle está en <a href="/contadores">MisCuentas para contadores</a>.</p>
       </div>
     </div>
   </div>
@@ -363,7 +370,7 @@
     <p class="ssub">Lo que más nos preguntan antes de pagar.</p>
     <details>
       <summary>¿MisCuentas tiene un plan gratis? <span>+</span></summary>
-      <div>Sí. El plan Free es gratis para siempre: 1 empresa, 30 facturas al mes, 10 clientes, 1 usuario, ingresos y gastos. No se borra nada de lo que registraste.</div>
+      <div>Sí. El plan Free es gratis para siempre: 1 empresa, 30 facturas al mes, 25 clientes, 15 proveedores, 15 cotizaciones al mes, ingresos y gastos, reportes DGII 606/607/608 y exportación CSV de tus datos. No se borra nada de lo que registraste.</div>
     </details>
     <details>
       <summary>¿Qué pasa cuando terminan los 14 días gratis? <span>+</span></summary>

@@ -45,22 +45,31 @@ No se contrata por WhatsApp. El +1 (829) 443-2019 es contacto/soporte, no vía d
 
 De `lib/planPermissions.js`. `null` significa sin límite.
 
+Actualizada el 17-dic-2026 (beneficios de planes, rama `feat/beneficios-planes-20261217`
+de la app; rige cuando esa rama llegue a `main`).
+
 | | Free | Trial (14 días) | Básico | Pro |
 |---|---|---|---|---|
-| Empresas | 1 | 1 | 1 | **5** |
-| Usuarios | 1 | 3 | 1 | **3** |
+| Empresas | 1 | 1 | 1 | **10** |
+| Usuarios (config `max_users`) | 2 | 3 | 2 | 5 |
 | Facturas / mes | 30 | sin límite | 300 | sin límite |
-| Clientes | 10 | sin límite | sin límite | sin límite |
-| Proveedores | 5 | sin límite | sin límite | sin límite |
-| Cotizaciones / mes | 5 | sin límite | 50 | sin límite |
-| Activos fijos | 3 | sin límite | 20 | sin límite |
-| Asientos / mes | 10 | sin límite | sin límite | sin límite |
+| Clientes | 25 | sin límite | sin límite | sin límite |
+| Proveedores | 15 | sin límite | sin límite | sin límite |
+| Cotizaciones / mes | 15 | sin límite | sin límite | sin límite |
+| Activos fijos | 10 | sin límite | 50 | sin límite |
+| Asientos / mes | 50 | sin límite | sin límite | sin límite |
 | Inventario | no | sí | **sí** | sí |
 | Reportes avanzados | no | sí | **no** | sí |
+| Conciliación bancaria | no | no | no | **sí** (desde 3668c28, 30-nov-2026) |
+| Exportación CSV | sí | sí | sí | sí (desde cc931451) |
 | Panel multiempresa | no | no | no | **sí** |
 | Soporte | no | — | no | **sí** |
 
-**Pro no es "usuarios ilimitados": son 3.** Y no es "empresas ilimitadas": son 5.
+**Usuarios: no se anuncian.** `max_users` solo se consulta en `POST /api/user-roles`, que
+exige `is_admin` global y crea empleados de la cuenta del admin. Un cliente no puede dar
+acceso a su contador ni a nadie, y las sub-empresas del panel multiempresa se crean sin
+correo (nadie más entra). Anunciar "Hasta N usuarios" o "contador gratis" sería vender algo
+que no existe. Y Pro no es "empresas ilimitadas": son 10.
 
 ### Qué es "reportes avanzados"
 
@@ -71,7 +80,7 @@ La línea que de verdad separa Básico de Pro, y que hoy **no se nombra en la we
 - Balanza de comprobación (`/api/trial-balance`)
 - Libro mayor por cuenta (`/api/account-ledger`)
 - Cierre mensual y cierre anual, con sus previsualizaciones e historial
-- **Todas las exportaciones CSV**: cuentas, clientes, proveedores, CxC, CxP, diario, transacciones
+- **Todas las exportaciones CSV**: cuentas, clientes, proveedores, CxC, CxP, diario, transacciones (~~solo Pro~~: en todos los planes desde cc931451, develop 17-dic-2026)
 
 Es decir: **quien paga Básico no puede sacar un Estado de Resultados ni exportar nada.**
 
@@ -84,8 +93,8 @@ funcionan **en todos los planes, Free incluido**.
 
 - **Reportes DGII 606, 607 y 608.** Ningún plan tiene más DGII que otro. Decir "Todos los
   reportes DGII" como ventaja de Pro es falso.
-- **Reconciliación bancaria** (`/api/conciliacion`, `/mark`, `/import-csv`, `/mark-batch`).
-  Hoy la web la anuncia como función de Pro. **No lo es.**
+- ~~Reconciliación bancaria~~: **ya no.** Desde 3668c28 (30-nov-2026, en `main`) las rutas
+  `/api/conciliacion*` llevan `requireFeature('conciliacion')`: solo Pro con suscripción activa.
 - Balance General (`/api/balance`)
 - Flujo de caja (`/api/cashflow`)
 - Estadísticas del dashboard, alertas y vencimientos
