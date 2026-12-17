@@ -20,7 +20,6 @@ MisCuentas Contable es una plataforma SaaS de contabilidad diseñada específica
 - Cuentas por cobrar (CxC) y cuentas por pagar (CxP)
 - Módulo de producción
 - Cierre mensual y anual contable
-- Multi-usuario con roles (administrador, cajero, contador)
 - Panel multi-empresa para contadores
 
 ## Planes y precios (en dólares estadounidenses)

@@ -26,9 +26,9 @@ MisCuentas Contable es el software de contabilidad diseñado específicamente pa
 
 Ideal para colmados, ferreterías, restaurantes, constructoras y cualquier PYME que necesite cumplir con la DGII sin complicaciones. El dashboard muestra ingresos, utilidad neta y vencimientos en tiempo real.
 
-Funcionalidades: facturación NCF, inventario con kardex, cuentas por cobrar y pagar, reportes DGII, cierre mensual/anual, multi-usuario con roles, y panel multi-empresa para contadores.
+Funcionalidades: facturación NCF, inventario con kardex, cuentas por cobrar y pagar, reportes DGII, cierre mensual/anual, exportación CSV de tus datos en todos los planes y panel multi-empresa para contadores (plan Pro).
 
-Planes desde RD$0/mes. Prueba gratis sin tarjeta de crédito.
+Plan Free gratis para siempre (US$0). Prueba gratis sin tarjeta de crédito.
 
 ### DESCRIPCIÓN LARGA (para AlternativeTo / SaaSHub)
 MisCuentas Contable es una plataforma SaaS de contabilidad creada 100% para la realidad fiscal y contable de República Dominicana. A diferencia de software genérico latinoamericano, MisCuentas integra nativamente los comprobantes fiscales NCF exigidos por la DGII, los reportes 606 (compras), 607 (ventas) y 608 (anulaciones), y el flujo contable completo desde factura hasta cierre de período.
@@ -37,7 +37,7 @@ El sistema cubre el ciclo completo: ventas con facturación NCF → cobro → in
 
 Para contadores independientes, el panel multi-empresa permite gestionar múltiples clientes desde una sola cuenta. Para el dueño del negocio, la app responde la pregunta clave: ¿mi negocio está ganando dinero?
 
-Planes: Free (RD$0), Básico (RD$990/mes), Pro (RD$2,490/mes).
+Planes (en dólares, cobro con Polar): Free (US$0), Básico (US$19/mes o US$190/año), Pro (US$49/mes o US$490/año).
 Web: miscuentasrd.com | App: app.miscuentasrd.com
 
 ---
@@ -76,7 +76,7 @@ URL: https://www.capterra.com/vendors/sign-up
 - Requiere cuenta de empresa
 - Category: Accounting Software
 - Description: [Descripción Media]
-- Pricing: Free + Paid plans from RD$990/month
+- Pricing: Free + Paid plans from US$19/month
 
 ### 5. G2 (listado gratis)
 URL: https://sell.g2.com/free-listing

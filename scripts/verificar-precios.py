@@ -58,6 +58,8 @@ PROHIBIDO = [
     ("Das acceso por persona", "no existe acceso por persona para el cliente: /api/user-roles es solo del admin global"),
     ("roles por persona", "no existe acceso por persona para el cliente: /api/user-roles es solo del admin global"),
     ("10 clientes", "Free tiene max_clientes: 25 desde el 17-dic-2026"),
+    ("ulti-usuario con roles", "un cliente no puede invitar usuarios: /api/user-roles es solo del admin global"),
+    ("Usuarios con roles", "un cliente no puede invitar usuarios: /api/user-roles es solo del admin global"),
 ]
 
 # Lo mismo, pero cuando la frase se puede escribir de diez maneras. La lista de arriba

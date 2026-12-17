@@ -103,7 +103,7 @@ funcionan **en todos los planes, Free incluido**.
 
 ## Trial
 
-- **14 días** al registrarse, con las funciones de una empresa: todo salvo el panel multiempresa (1 empresa, 3 usuarios, sin límites de volumen).
+- **14 días** al registrarse, con las funciones de una empresa: todo salvo el panel multiempresa (1 empresa, sin límites de volumen). No se anuncian usuarios: el cliente no puede invitar a nadie.
 - Al acabar **no se corta el acceso: se cae a Free** con sus límites.
 - Si alguien paga durante el trial, manda el plan pagado desde ese momento.
 - Red de seguridad en el código: si `trial_ends_at` quedó vacío, se calcula desde

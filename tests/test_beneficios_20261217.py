@@ -65,3 +65,25 @@ def test_ninguna_pagina_promete_usuarios_ni_csv_solo_pro():
         assert "acceso por persona" not in t, pagina
         assert not re.search(r"CSV[^.]{0,40}desde el plan Pro", t), pagina
         assert "e-CF incluidos" not in t, pagina
+
+
+def _crudo(nombre):
+    with open(os.path.join(ROOT, nombre), encoding="utf-8") as f:
+        return f.read()
+
+
+def test_barrido_sin_multiusuario_ni_precios_viejos_en_textos_vigentes():
+    # Barrido 17-dic-2026: un cliente no puede invitar usuarios (POST /api/user-roles
+    # es solo del admin global), asi que ninguna ficha vigente puede prometer roles por
+    # usuario. DIRECTORY-KIT se pega en directorios: sus precios son la oferta actual.
+    vigentes = ["index.html", "llms.txt", "blog/miscuentas-vs-excel.html",
+                "DIRECTORY-KIT.md", "VERDAD-COMERCIAL.md"]
+    for nombre in vigentes:
+        t = _crudo(nombre)
+        assert not re.search(r"[Mm]ulti-?usuario con roles", t), nombre
+        assert "Usuarios con roles" not in t, nombre
+    kit = _crudo("DIRECTORY-KIT.md")
+    assert "RD$990" not in kit and "RD$2,490" not in kit
+    assert "US$19" in kit and "US$49" in kit
+    trial = next(l for l in _crudo("VERDAD-COMERCIAL.md").splitlines() if l.startswith("- **14 días**"))
+    assert not re.search(r"\d+ usuarios", trial)
