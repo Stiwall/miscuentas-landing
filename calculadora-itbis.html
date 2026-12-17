@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es-DO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de ITBIS República Dominicana 18% | MisCuentas</title>
+<meta name="description" content="Calculadora de ITBIS gratis para República Dominicana: agrega o quita el 18% a cualquier monto, con desglose y propina legal del 10% para restaurantes.">
+<meta name="robots" content="index, follow">
+<meta name="keywords" content="calculadora ITBIS, calcular ITBIS República Dominicana, ITBIS 18%, quitar ITBIS, propina legal 10%">
+<link rel="canonical" href="https://miscuentasrd.com/calculadora-itbis">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de ITBIS República Dominicana 18%">
+<meta property="og:description" content="Agrega o quita el ITBIS del 18% a cualquier monto, con desglose y propina legal del 10%. Gratis.">
+<meta property="og:url" content="https://miscuentasrd.com/calculadora-itbis">
+<meta property="og:image" content="https://miscuentasrd.com/screenshots/og.png">
+<meta property="og:locale" content="es_DO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calculadora de ITBIS República Dominicana 18%">
+<meta name="twitter:description" content="Agrega o quita el ITBIS del 18% a cualquier monto, con desglose y propina legal del 10%.">
+<meta name="twitter:image" content="https://miscuentasrd.com/screenshots/og.png">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de ITBIS República Dominicana","url":"https://miscuentasrd.com/calculadora-itbis","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"es-DO","description":"Calcula el ITBIS del 18% en República Dominicana: monto sin ITBIS, ITBIS y total, con propina legal del 10% opcional.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MisCuentas","url":"https://miscuentasrd.com"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Cuánto es el ITBIS en República Dominicana?","acceptedAnswer":{"@type":"Answer","text":"La tasa general del ITBIS es 18% sobre el precio de venta de bienes y servicios gravados."}},
+{"@type":"Question","name":"¿Cómo quito el ITBIS de un monto?","acceptedAnswer":{"@type":"Answer","text":"Divide el total entre 1.18. El resultado es el monto sin ITBIS; la diferencia es el ITBIS incluido. Ejemplo: RD$1,180 entre 1.18 = RD$1,000 sin ITBIS y RD$180 de ITBIS."}},
+{"@type":"Question","name":"¿Cómo agrego el ITBIS a un monto?","acceptedAnswer":{"@type":"Answer","text":"Multiplica el monto por 0.18 para obtener el ITBIS y súmalo. Ejemplo: RD$1,000 por 0.18 = RD$180 de ITBIS, total RD$1,180."}},
+{"@type":"Question","name":"¿La propina legal del 10% lleva ITBIS?","acceptedAnswer":{"@type":"Answer","text":"No. En restaurantes y hoteles la propina legal del 10% se calcula sobre el consumo sin ITBIS y no forma parte de la base del ITBIS."}}
+]}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--o:#F97316;--o2:#FB923C;--o-dim:rgba(249,115,22,.10);--bg0:#04080F;--bg1:#080D18;--bcard:#111827;--border:rgba(255,255,255,.06);--border2:rgba(255,255,255,.12);--bo:rgba(249,115,22,.28);--t:#F1F5FF;--t2:#D2DBEC;--t3:#76849E;--green:#10B981;--r:10px;--rx:22px;--fd:'Outfit',sans-serif}
+body{font-family:var(--fd);background:var(--bg0);color:var(--t);line-height:1.6}
+.num{font-variant-numeric:tabular-nums}
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 24px;background:rgba(4,8,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--t);text-decoration:none}
+.logo img{width:30px;height:30px;border-radius:8px}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{color:var(--t2);text-decoration:none;font-size:15px;font-weight:500}
+.btn-cta{display:inline-block;padding:10px 20px;border-radius:var(--r);background:var(--o);color:#0A0A0A;font-weight:700;font-size:15px;text-decoration:none}
+@media(max-width:840px){.nav-links{display:none}}
+.wrap{max-width:780px;margin:0 auto;padding:0 24px}
+.head{padding:64px 0 36px}
+.crumb{font-size:14px;color:var(--t3);margin-bottom:20px}
+.crumb a{color:var(--t3);text-decoration:none}
+h1{font-size:clamp(31px,5.2vw,49px);font-weight:800;line-height:1.08;letter-spacing:-.03em;margin-bottom:18px}
+h1 em{font-style:normal;color:var(--o)}
+.lede{font-size:18px;color:var(--t2);max-width:62ch}
+.form{margin-top:34px;padding:30px;background:var(--bcard);border:1px solid var(--border2);border-radius:var(--rx)}
+@media(max-width:620px){.form{padding:22px}}
+label{display:block;font-size:14px;font-weight:600;color:var(--t2);margin-bottom:8px}
+.inputwrap{position:relative}
+.prefix{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-weight:600;color:var(--t3)}
+input[type=number]{width:100%;padding:16px 15px 16px 58px;border-radius:var(--r);background:var(--bg1);border:1px solid var(--border2);color:var(--t);font-family:var(--fd);font-size:20px;font-weight:700}
+input:focus{outline:none;border-color:var(--bo);box-shadow:0 0 0 3px var(--o-dim)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.modes button{padding:14px 10px;border-radius:var(--r);border:1px solid var(--border2);background:var(--bg1);color:var(--t2);font-family:var(--fd);font-size:15px;font-weight:700;cursor:pointer;min-height:52px}
+.modes button.on{background:var(--o);color:#0A0A0A;border-color:var(--o)}
+.check{display:flex;gap:12px;align-items:center;font-size:16px;color:var(--t2);cursor:pointer;padding:8px 0}
+.check input{width:22px;height:22px;accent-color:var(--o)}
+.result{margin-top:22px;padding:24px;border-radius:var(--rx);background:var(--bg1);border:1px solid var(--bo)}
+.rrow{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--border);font-size:16px;color:var(--t2)}
+.rrow:first-child{border-top:none}
+.rrow b{color:var(--t);font-size:18px;text-align:right}
+.rrow.total{font-size:18px;color:var(--t);font-weight:700}
+.rrow.total b{color:var(--o);font-size:24px}
+section{padding:52px 0 8px}
+h2{font-size:clamp(23px,3.4vw,31px);font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+p{color:var(--t2);font-size:16px;margin-bottom:14px;max-width:65ch}
+p a,li a{color:var(--o);text-decoration:none}
+table{width:100%;border-collapse:collapse;margin:18px 0}
+th,td{padding:13px 10px;border-bottom:1px solid var(--border);text-align:right;font-size:16px}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--t3);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.faq details{border-bottom:1px solid var(--border);padding:16px 0}
+.faq summary{font-weight:700;font-size:17px;cursor:pointer;min-height:44px}
+.faq p{margin-top:8px}
+.close{padding:52px 0 80px}
+.close .btn-cta{margin-top:10px;font-size:16px;padding:14px 26px}
+footer{border-top:1px solid var(--border);padding:30px 24px;text-align:center;color:var(--t3);font-size:14px}
+footer a{color:var(--t3);text-decoration:none}
+@media(max-width:768px){footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}.logo{min-height:44px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FD6BFT38R9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-FD6BFT38R9');</script>
+</head>
+<body>
+<nav>
+<a class="logo" href="/"><img src="logo.png" alt="MisCuentas">MisCuentas</a>
+<ul class="nav-links"><li><a href="/precios">Precios</a></li><li><a href="/blog/">Blog</a></li><li><a href="/calculadora-ecf">Calculadora e-CF</a></li></ul>
+<a class="btn-cta" href="https://app.miscuentasrd.com">Crear cuenta gratis</a>
+</nav>
+<main class="wrap">
+<div class="head">
+<div class="crumb"><a href="/">Inicio</a> · Calculadora de ITBIS</div>
+<h1>Calculadora de <em>ITBIS</em> República Dominicana</h1>
+<p class="lede">Agrega o quita el ITBIS del 18% a cualquier monto en pesos, con el desglose completo. Si es consumo de restaurante, suma también la propina legal del 10%.</p>
+<div class="form">
+<label for="monto">Monto en pesos (RD$)</label>
+<div class="inputwrap"><span class="prefix">RD$</span><input type="number" id="monto" inputmode="decimal" min="0" step="any" value="1000"></div>
+<div class="modes">
+<button type="button" id="m-add" class="on">Sin ITBIS → agregar 18%</button>
+<button type="button" id="m-sub">Con ITBIS → quitar 18%</button>
+</div>
+<label class="check"><input type="checkbox" id="propina"> Sumar propina legal 10% (restaurantes y hoteles)</label>
+<div class="result num" aria-live="polite">
+<div class="rrow"><span>Monto sin ITBIS</span><b id="r-base">RD$1,000.00</b></div>
+<div class="rrow"><span>ITBIS 18%</span><b id="r-itbis">RD$180.00</b></div>
+<div class="rrow" id="r-propina-row" hidden><span>Propina legal 10%</span><b id="r-propina">RD$0.00</b></div>
+<div class="rrow total"><span>Total a pagar</span><b id="r-total">RD$1,180.00</b></div>
+</div>
+</div>
+</div>
+
+<section>
+<h2>Cómo se calcula el ITBIS</h2>
+<p><strong>Para agregarlo:</strong> multiplica el monto por 0.18. RD$1,000 × 0.18 = RD$180 de ITBIS, total RD$1,180.</p>
+<p><strong>Para quitarlo:</strong> divide el total entre 1.18. RD$1,180 ÷ 1.18 = RD$1,000 sin ITBIS. Ojo: quitar el 18% no es restar el 18% del total, eso da un número incorrecto.</p>
+<p>La propina legal del 10% en restaurantes y hoteles se calcula sobre el consumo <strong>sin ITBIS</strong> y no lleva ITBIS encima. Una cuenta de RD$1,000 queda: ITBIS RD$180 + propina RD$100 = total RD$1,280.</p>
+</section>
+
+<section>
+<h2>Ejemplos rápidos</h2>
+<table class="num">
+<tr><th>Sin ITBIS</th><th>ITBIS 18%</th><th>Total</th></tr>
+<tr><td>RD$100</td><td>RD$18</td><td>RD$118</td></tr>
+<tr><td>RD$500</td><td>RD$90</td><td>RD$590</td></tr>
+<tr><td>RD$1,000</td><td>RD$180</td><td>RD$1,180</td></tr>
+<tr><td>RD$5,000</td><td>RD$900</td><td>RD$5,900</td></tr>
+<tr><td>RD$10,000</td><td>RD$1,800</td><td>RD$11,800</td></tr>
+<tr><td>RD$50,000</td><td>RD$9,000</td><td>RD$59,000</td></tr>
+</table>
+<p>Algunos bienes y servicios están exentos de ITBIS o tienen tasa reducida, como ciertos alimentos básicos, medicamentos y servicios de salud y educación. Esta calculadora usa la tasa general del 18%.</p>
+</section>
+
+<section class="faq">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cuánto es el ITBIS en República Dominicana?</summary><p>La tasa general es 18% sobre el precio de venta de bienes y servicios gravados. Se declara cada mes en el formulario IT-1 ante la DGII.</p></details>
+<details><summary>¿Cómo quito el ITBIS de un monto?</summary><p>Divide el total entre 1.18. Ejemplo: RD$1,180 ÷ 1.18 = RD$1,000 sin ITBIS y RD$180 de ITBIS incluido.</p></details>
+<details><summary>¿Cómo agrego el ITBIS a un monto?</summary><p>Multiplica por 0.18 y suma. Ejemplo: RD$1,000 × 0.18 = RD$180, total RD$1,180.</p></details>
+<details><summary>¿La propina legal del 10% lleva ITBIS?</summary><p>No. Se calcula sobre el consumo sin ITBIS y no forma parte de la base del ITBIS.</p></details>
+<details><summary>¿Cuándo se declara el ITBIS?</summary><p>En el IT-1 mensual, a más tardar el día 20 del mes siguiente. Lee la guía: <a href="/blog/it1-declaracion-itbis-dgii">IT-1: declaración de ITBIS ante la DGII</a>.</p></details>
+</section>
+
+<div class="close">
+<h2>Que la app lo calcule por ti</h2>
+<p>En MisCuentas cada factura calcula su ITBIS, genera tus formatos 606 y 607 y prepara el borrador del IT-1 sin que toques una calculadora.</p>
+<a class="btn-cta" href="https://app.miscuentasrd.com">Crear cuenta gratis</a>
+</div>
+</main>
+<footer><a href="/">MisCuentas</a> · <a href="/precios">Precios</a> · <a href="/blog/">Blog</a> · <a href="/calculadora-ecf">Calculadora e-CF</a> · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a></footer>
+<script>
+var mode='add';
+var fmt=function(n){return 'RD$'+n.toLocaleString('es-DO',{minimumFractionDigits:2,maximumFractionDigits:2})};
+function calc(){
+  var v=parseFloat(document.getElementById('monto').value)||0;
+  if(v<0)v=0;
+  var base=mode==='add'?v:v/1.18;
+  var itbis=base*0.18;
+  var prop=document.getElementById('propina').checked?base*0.10:0;
+  document.getElementById('r-base').textContent=fmt(base);
+  document.getElementById('r-itbis').textContent=fmt(itbis);
+  document.getElementById('r-propina').textContent=fmt(prop);
+  document.getElementById('r-propina-row').hidden=prop===0;
+  document.getElementById('r-total').textContent=fmt(base+itbis+prop);
+}
+function setMode(m){
+  mode=m;
+  document.getElementById('m-add').classList.toggle('on',m==='add');
+  document.getElementById('m-sub').classList.toggle('on',m==='sub');
+  calc();
+}
+document.getElementById('monto').addEventListener('input',calc);
+document.getElementById('propina').addEventListener('change',calc);
+document.getElementById('m-add').addEventListener('click',function(){setMode('add')});
+document.getElementById('m-sub').addEventListener('click',function(){setMode('sub')});
+calc();
+</script>
+</body>
+</html>
