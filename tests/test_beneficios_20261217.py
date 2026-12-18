@@ -61,7 +61,6 @@ def test_ninguna_pagina_promete_usuarios_ni_csv_solo_pro():
     for pagina in ("index.html", "precios.html", "contadores.html", "seguridad.html", "blog/miscuentas-vs-alegra.html"):
         t = _texto(pagina)
         assert not re.search(r"[Hh]asta \d+ usuarios", t), pagina
-        assert "contador gratis" not in t.lower(), pagina
         assert "acceso por persona" not in t, pagina
         assert not re.search(r"CSV[^.]{0,40}desde el plan Pro", t), pagina
         assert "e-CF incluidos" not in t, pagina
@@ -87,3 +86,21 @@ def test_barrido_sin_multiusuario_ni_precios_viejos_en_textos_vigentes():
     assert "US$19" in kit and "US$49" in kit
     trial = next(l for l in _crudo("VERDAD-COMERCIAL.md").splitlines() if l.startswith("- **14 días**"))
     assert not re.search(r"\d+ usuarios", trial)
+
+
+def test_contador_gratis_y_ocr_606_18dic2026():
+    """18-dic-2026: contador invitado gratis (Free 1, Basico 1, Pro 3) y OCR 606 solo Pro,
+    en main de la app (56148c0e). Sin e-CF propio."""
+    idx = _texto("index.html")
+    pre = _texto("precios.html")
+    con = _texto("contadores.html")
+    assert "Invita a tu contador, sin costo" in idx
+    assert idx.count("1 contador invitado gratis") >= 2 and "3 contadores invitados gratis" in idx
+    assert "foto (OCR) para el 606" in idx
+    assert "Contadores invitados gratis (solo lectura y reportes) 1 1 3" in pre
+    assert "Leer facturas de compra con foto (OCR) para el 606 — — ✓" in pre
+    assert "Invitación del dueño (gratis)" in con and "hasta 3 en Pro" in con
+    assert "Hasta 5" not in con
+    for nombre in ("index.html", "precios.html", "contadores.html"):
+        ld = json.dumps(_jsonld(nombre), ensure_ascii=False)
+        assert "usuarios" not in ld.lower(), nombre

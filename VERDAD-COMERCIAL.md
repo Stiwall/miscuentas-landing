@@ -66,10 +66,19 @@ de la app; rige cuando esa rama llegue a `main`).
 | Soporte | no | — | no | **sí** |
 
 **Usuarios: no se anuncian.** `max_users` solo se consulta en `POST /api/user-roles`, que
-exige `is_admin` global y crea empleados de la cuenta del admin. Un cliente no puede dar
-acceso a su contador ni a nadie, y las sub-empresas del panel multiempresa se crean sin
-correo (nadie más entra). Anunciar "Hasta N usuarios" o "contador gratis" sería vender algo
-que no existe. Y Pro no es "empresas ilimitadas": son 10.
+exige `is_admin` global y crea empleados de la cuenta del admin. Anunciar "Hasta N usuarios"
+sigue siendo vender algo que no existe.
+
+**Contador invitado gratis (sí se anuncia, desde 18-dic-2026).** `max_contadores` en
+`lib/planPermissions.js` de la app, en `main` desde 56148c0e: Free 1, Básico 1, Pro 3 (trial 3).
+El dueño invita a su contador por correo (rol `contador_invitado`); entra con su cuenta, solo
+lectura, reportes y exportación (606/607/IT-1), no toca facturas y se puede revocar. No cuenta
+contra `max_users`. No confundir con el panel multiempresa Pro (hasta 10 empresas que lleva el contador).
+
+**OCR de facturas de compra para el 606 (`ocr_gastos`): solo Pro y trial.** Foto de la factura,
+la app lee RNC, NCF, fecha, monto e ITBIS y el usuario revisa antes de guardar. WhatsApp no se anuncia (sigue en staging).
+
+Y Pro no es "empresas ilimitadas": son 10.
 
 ### Qué es "reportes avanzados"
 

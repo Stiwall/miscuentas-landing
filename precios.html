@@ -42,8 +42,8 @@
   ],
   "brand": { "@type": "Brand", "name": "MisCuentas" },
   "offers": [
-    { "@type": "Offer", "name": "Básico", "price": "19", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://miscuentasrd.com/precios", "description": "1 empresa, 300 facturas al mes, inventario completo, clientes y proveedores sin límite, cotizaciones ilimitadas, reportes DGII 606/607/608 y exportación CSV." },
-    { "@type": "Offer", "name": "Pro", "price": "49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://miscuentasrd.com/precios", "description": "Hasta 10 empresas, facturas ilimitadas, panel multi-empresa, Estado de Resultados, cierres, conciliación bancaria y exportación CSV." },
+    { "@type": "Offer", "name": "Básico", "price": "19", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://miscuentasrd.com/precios", "description": "1 empresa, 300 facturas al mes, inventario completo, clientes y proveedores sin límite, cotizaciones ilimitadas, reportes DGII 606/607/608, exportación CSV y 1 contador invitado gratis." },
+    { "@type": "Offer", "name": "Pro", "price": "49", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://miscuentasrd.com/precios", "description": "Hasta 10 empresas, facturas ilimitadas, panel multi-empresa, Estado de Resultados, cierres, conciliación bancaria, exportación CSV, lectura de facturas de compra con foto (OCR) para el 606 y 3 contadores invitados gratis." },
     { "@type": "Offer", "name": "Básico Anual", "price": "190", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://miscuentasrd.com/precios", "description": "Plan Básico por 12 meses: se cobran 10 meses (US$190), dos gratis." },
     { "@type": "Offer", "name": "Pro Anual", "price": "490", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://miscuentasrd.com/precios", "description": "Plan Pro por 12 meses: se cobran 10 meses (US$490), dos gratis." }
   ]
@@ -78,6 +78,16 @@
       "@type": "Question",
       "name": "¿Los reportes DGII 606/607 están incluidos?",
       "acceptedAnswer": { "@type": "Answer", "text": "Sí. Todos los planes incluyen los reportes DGII 606/607/608: salen de las facturas ya registradas y se exportan en el TXT que pide la DGII." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo dar acceso a mi contador sin pagar más?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sí. Invitas a tu contador por correo y entra con su propia cuenta, con acceso de solo lectura, reportes y exportación (606, 607 e IT-1). No toca tus facturas y puedes revocarle el acceso cuando quieras. Free y Básico incluyen 1 contador invitado gratis; Pro, 3." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es leer una factura de compra con foto (OCR)?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Es una función del plan Pro: fotografías la factura de una compra y la app lee el RNC, el NCF, la fecha, el monto y el ITBIS. Tú lo revisas y lo corriges antes de guardar, y la compra queda lista para el 606 sin digitar a mano." }
     },
     {
       "@type": "Question",
@@ -265,6 +275,7 @@
           <li>Ingresos y gastos</li>
           <li>Reportes DGII 606/607/608</li>
           <li>Exportación CSV de tus datos</li>
+          <li>1 contador invitado gratis</li>
         </ul>
         <a href="https://app.miscuentasrd.com/?registro=1" class="btn btn-ghost btn-full">Empezar gratis</a>
       </div>
@@ -283,6 +294,7 @@
           <li>Hasta 50 activos fijos</li>
           <li>Reportes DGII 606/607/608</li>
           <li>Exportación CSV de tus datos</li>
+          <li>1 contador invitado gratis</li>
         </ul>
         <a href="https://app.miscuentasrd.com/?registro=1" class="btn btn-ghost btn-full">Crear cuenta y elegir plan</a>
       </div>
@@ -300,6 +312,8 @@
           <li>Estado de Resultados y balanza</li>
           <li>Cierres mensuales y anuales</li>
           <li>Conciliación bancaria</li>
+          <li>Leer facturas de compra con foto (OCR) para el 606</li>
+          <li>3 contadores invitados gratis</li>
           <li>Soporte</li>
         </ul>
         <a href="https://app.miscuentasrd.com/?registro=1" class="btn btn-cta btn-full">Crear cuenta y elegir plan</a>
@@ -331,6 +345,8 @@
           <tr><td>Asientos manuales</td><td>50/mes</td><td class="yes">Sin límite</td><td class="yes">Sin límite</td></tr>
           <tr><td>Reportes DGII 606/607/608</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
           <tr><td>Conciliación bancaria</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>Leer facturas de compra con foto (OCR) para el 606</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>Contadores invitados gratis (solo lectura y reportes)</td><td>1</td><td>1</td><td class="yes">3</td></tr>
           <tr><td>Panel multi-empresa</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
           <tr><td>Estado de Resultados y balanza</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
           <tr><td>Cierres mensuales y anuales</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
@@ -358,7 +374,7 @@
       </div>
       <div class="card">
         <h3>Soy contador y llevo varios clientes</h3>
-        <p>Pro (US$49) te da hasta 10 empresas en un solo panel, Estado de Resultados, cierres y conciliación bancaria. El detalle está en <a href="/contadores">MisCuentas para contadores</a>.</p>
+        <p>Pro (US$49) te da hasta 10 empresas en un solo panel, Estado de Resultados, cierres, conciliación bancaria y lectura de facturas de compra con foto para el 606. El detalle está en <a href="/contadores">MisCuentas para contadores</a>.</p>
       </div>
     </div>
   </div>
@@ -387,6 +403,14 @@
     <details>
       <summary>¿Los reportes DGII 606/607 están incluidos? <span>+</span></summary>
       <div>Sí. Todos los planes incluyen los reportes DGII 606/607/608: salen de las facturas ya registradas y se exportan en el TXT que pide la DGII.</div>
+    </details>
+    <details>
+      <summary>¿Puedo dar acceso a mi contador sin pagar más? <span>+</span></summary>
+      <div>Sí. Invitas a tu contador por correo y entra con su propia cuenta, con acceso de solo lectura, reportes y exportación (606, 607 e IT-1). No toca tus facturas y puedes revocarle el acceso cuando quieras. Free y Básico incluyen 1 contador invitado gratis; Pro, 3.</div>
+    </details>
+    <details>
+      <summary>¿Qué es leer una factura de compra con foto (OCR)? <span>+</span></summary>
+      <div>Es una función del plan Pro: fotografías la factura de una compra y la app lee el RNC, el NCF, la fecha, el monto y el ITBIS. Tú lo revisas y lo corriges antes de guardar, y la compra queda lista para el 606 sin digitar a mano.</div>
     </details>
     <details>
       <summary>¿MisCuentas emite facturas electrónicas (e-CF)? <span>+</span></summary>
