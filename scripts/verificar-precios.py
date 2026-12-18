@@ -114,7 +114,10 @@ PROHIBIDO_AFIRMADO_DE_MISCUENTAS = [
     (r"certificad[oa]s?\s+para\s+emitir", "credencial que no tenemos"),
     (r"(?:preparado|listo)s?\s+para\s+(?:la\s+emisi[oó]n\s+de\s+)?el?\s*e-?CF", "insinua una capacidad que no existe"),
 ]
-NEGACION = re.compile(r"\b(?:no|nunca|todav[ií]a\s+no|a[uú]n\s+no|sin)\b", re.I)
+# "Si mas adelante integramos un PSFE aliado autorizado por la DGII..." es un condicional
+# futuro, no una credencial que digamos tener: se trata como no-afirmacion igual que una
+# negacion. Solo vale "si mas adelante"; una afirmacion real sigue saltando.
+NEGACION = re.compile(r"\b(?:no|nunca|todav[ií]a\s+no|a[uú]n\s+no|sin|si\s+m[aá]s\s+adelante)\b", re.I)
 
 
 def frase_de(texto, ini, fin):
