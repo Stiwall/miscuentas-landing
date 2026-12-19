@@ -80,6 +80,14 @@ la app lee RNC, NCF, fecha, monto e ITBIS y el usuario revisa antes de guardar. 
 
 Y Pro no es "empresas ilimitadas": son 10.
 
+**Bot de Telegram en los 3 planes (19-dic-2026, Lote 2 Plan 100).** La tabla de
+precios ya lo prometía en Free/Básico/Pro; el código de la app lo negaba en Free
+(bot_access false y cálculo atado a suscripción/trial). La rama
+lote2-primera-factura-20261219 de la app lo honra: Free incluido de verdad,
+con test guardia (coherenciaComercial20261219) que fija lo publicado contra
+PLAN_FEATURES. Sin cambio de cifras en esta landing; publicación de esta nota
+pendiente del OK de Starlin.
+
 ### Qué es "reportes avanzados"
 
 La línea que de verdad separa Básico de Pro, y que hoy **no se nombra en la web**. Tras
