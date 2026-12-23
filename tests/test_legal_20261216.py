@@ -35,7 +35,7 @@ def test_exportacion_en_todos_los_planes_17dic():
         assert "función del plan Pro" not in t, nombre
         assert "si tu plan lo permite" not in t, nombre
         assert "en todos los planes" in t, nombre
-        assert "hola@miscuentasrd.com" in t, nombre
+        assert "starlin.lebron@miscuentasrd.com" in t, nombre
 
 
 def test_privacidad_nombra_proveedores_reales():
