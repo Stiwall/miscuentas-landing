@@ -344,7 +344,7 @@
     .d1{transition-delay:.09s}.d2{transition-delay:.18s}.d3{transition-delay:.27s}.d4{transition-delay:.36s}
 
     /* NAV */
-    nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,52px);transition:background .4s,border-color .4s}
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:0 clamp(20px,4vw,52px);transition:background .4s,border-color .4s}
     nav.stuck{background:rgba(8,13,24,.9);border-bottom:1px solid var(--border);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 
     .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--fd);font-size:1.15rem;font-weight:800;color:var(--t);letter-spacing:-.3px}
@@ -355,7 +355,7 @@
        etiquetas de dos palabras se partian en dos lineas, empujando "Blog"
        contra el boton de sesion. Ahora el hueco cede con el ancho y ninguna
        etiqueta se parte por dentro. */
-    .nav-links{display:flex;gap:clamp(1.1rem,2.2vw,2.5rem);list-style:none;align-items:center}
+    .nav-links{display:flex;gap:18px;list-style:none;align-items:center}
     .nav-links a{color:var(--t2);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .2s;position:relative;white-space:nowrap}
     .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--o);transform:scaleX(0);transform-origin:left;transition:transform .25s}
     .nav-links a:hover{color:var(--t)}
@@ -367,7 +367,7 @@
     .btn:not(:disabled):active{transform:scale(.97)}
     .btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--t2)}
     .btn-ghost:hover{border-color:var(--o);color:var(--o)}
-    .btn-cta{background:var(--o);color:#fff;box-shadow:0 0 20px var(--o-glow),inset 0 1px 0 rgba(255,255,255,.14)}
+    .btn-cta{background:var(--o);color:#09100f;box-shadow:0 0 20px var(--o-glow),inset 0 1px 0 rgba(255,255,255,.14)}
     .btn-cta:hover{background:#F05F00;box-shadow:0 0 36px var(--o-glow2)}
     .btn-lg{padding:13px 28px;font-size:.95rem;border-radius:var(--rl)}
     .btn-full{width:100%}
@@ -535,7 +535,7 @@
     .pc.feat::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(105deg,transparent 40%,rgba(249,115,22,.07) 50%,transparent 60%);animation:shim 3s ease-in-out infinite}
     @keyframes shim{0%{left:-100%}100%{left:100%}}
 
-    .ptag{display:inline-block;background:var(--o);color:#fff;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:3px 10px;border-radius:999px;margin-bottom:1rem}
+    .ptag{display:inline-block;background:var(--o);color:#09100f;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:3px 10px;border-radius:999px;margin-bottom:1rem}
     .pname{font-family:var(--fd);font-size:1.2rem;font-weight:800;margin-bottom:.5rem}
     .pamount{font-family:var(--fd);font-size:2.8rem;font-weight:800;color:var(--o);line-height:1;margin:1rem 0 .25rem}
     .pamount.custom{font-size:1.8rem}
@@ -582,6 +582,7 @@
     .hr{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);max-width:1100px;margin:0 auto}
 
     /* RESPONSIVE */
+    @media(max-width:1320px){ .nav-links{display:none} .nav-tog{display:flex} }
     @media(max-width:1024px){
       .pgrid{grid-template-columns:1fr;max-width:420px}
       .pc.feat{transform:none}
@@ -729,7 +730,11 @@
 
 <div class="m-menu" id="mMenu">
   <a href="#features" onclick="cm()">Características</a>
+  <a href="/app-contable">App contable para negocios</a>
   <a href="#como" onclick="cm()">Cómo funciona</a>
+  <a href="/contadores">Para contadores</a>
+  <a href="/seguridad">Seguridad</a>
+  <a href="/migracion">Migración</a>
   <a href="#precios" onclick="cm()">Precios</a>
   <a href="#contacto" onclick="cm()">Contacto</a>
   <a href="/blog/" onclick="cm()">Blog</a>
@@ -1360,7 +1365,7 @@
         style="flex:1;min-width:200px;padding:13px 16px;background:var(--bcard);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:var(--t);font-family:var(--fd);font-size:.95rem;outline:none;"
         onfocus="this.style.borderColor='var(--o)'" onblur="this.style.borderColor='rgba(255,255,255,.12)'">
       <button type="submit" id="lm-btn"
-        style="padding:13px 22px;background:var(--o);color:#fff;border:none;border-radius:10px;font-family:var(--fd);font-size:.95rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s;">
+        style="padding:13px 22px;background:var(--o);color:#09100f;border:none;border-radius:10px;font-family:var(--fd);font-size:.95rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s;">
         Enviar →
       </button>
     </form>
