@@ -34,3 +34,12 @@ def test_botones_naranja_texto_oscuro():
 def test_cabeceras_secundarias_gap_32():
     for nombre in ["precios.html", "contadores.html", "migracion.html", "seguridad.html"]:
         assert "gap:32px;padding:0 clamp(16px,5vw,52px)" in _html(nombre), nombre
+
+
+def test_cta_sin_reglas_blancas_en_cascada():
+    # .m-menu a y .art-cta pisaban el color oscuro del boton naranja
+    assert ".m-ctas .btn-cta{color:#09100f}" in _html("index.html")
+    for ruta in glob.glob(os.path.join(ROOT, "blog", "*.html")):
+        with open(ruta, encoding="utf-8") as f:
+            assert "color:#fff !important" not in f.read(), ruta
+
